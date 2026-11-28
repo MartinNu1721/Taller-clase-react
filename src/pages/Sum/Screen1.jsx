@@ -25,11 +25,31 @@ export default function Screen1() {
     setError("");
   };
 
+  const getInputStyle = () => ({
+    width: "100%",
+    padding: "0.6rem 0.75rem",
+    borderRadius: "8px",
+    border: error ? "1px solid #dc2626" : "1px solid #cbd5e1",
+    fontSize: "1rem",
+    boxSizing: "border-box",
+  });
+
   return (
     <PageLayout title="Suma">
-      <form onSubmit={handleSum} className="card mx-auto max-w-md space-y-4" noValidate>
-        <div>
-          <label htmlFor="a" className="mb-1 block text-sm font-medium">
+      <form
+        onSubmit={handleSum}
+        className="app-card"
+        style={{
+          maxWidth: "420px",
+          margin: "1.5rem auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: "1rem",
+        }}
+        noValidate
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+          <label htmlFor="a" style={{ fontSize: "0.9rem", fontWeight: 500 }}>
             Primer número
           </label>
           <input
@@ -37,13 +57,13 @@ export default function Screen1() {
             type="number"
             value={a}
             onChange={(e) => setA(e.target.value)}
-            className={`input ${error ? "input-error" : ""}`}
+            style={getInputStyle()}
             placeholder="0"
           />
         </div>
 
-        <div>
-          <label htmlFor="b" className="mb-1 block text-sm font-medium">
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
+          <label htmlFor="b" style={{ fontSize: "0.9rem", fontWeight: 500 }}>
             Segundo número
           </label>
           <input
@@ -51,26 +71,51 @@ export default function Screen1() {
             type="number"
             value={b}
             onChange={(e) => setB(e.target.value)}
-            className={`input ${error ? "input-error" : ""}`}
+            style={getInputStyle()}
             placeholder="0"
           />
         </div>
 
-        {error && <p className="error-text">{error}</p>}
+        {error && (
+          <p style={{ margin: 0, fontSize: "0.875rem", color: "#dc2626" }}>
+            {error}
+          </p>
+        )}
 
-        <div className="flex gap-3">
-          <button type="submit" className="btn-accent flex-1">
+        <div style={{ display: "flex", gap: "0.75rem", marginTop: "0.25rem" }}>
+          <button
+            type="submit"
+            className="btn-accent"
+            style={{ flex: 1, padding: "0.65rem 1rem" }}
+          >
             Sumar
           </button>
-          <button type="button" onClick={handleReset} className="btn-danger flex-1">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="btn-danger"
+            style={{ flex: 1, padding: "0.65rem 1rem" }}
+          >
             Reset
           </button>
         </div>
 
         {result !== null && (
-          <p className="rounded-lg border border-border bg-bg p-4 text-center text-xl font-semibold">
+          <div
+            style={{
+              marginTop: "0.25rem",
+              borderRadius: "10px",
+              border: "1px solid #cbd5e1",
+              backgroundColor: "#f8fafc",
+              padding: "0.9rem 1rem",
+              textAlign: "center",
+              fontSize: "1.25rem",
+              fontWeight: 600,
+              color: "#0f172a",
+            }}
+          >
             Resultado: {result}
-          </p>
+          </div>
         )}
       </form>
     </PageLayout>

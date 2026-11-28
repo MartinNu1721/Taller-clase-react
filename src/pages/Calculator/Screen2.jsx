@@ -21,7 +21,8 @@ function calculate(a, b, op) {
   return y;
 }
 
-const format = (n) => (n === "Error" ? n : String(parseFloat(Number(n).toFixed(10))));
+const format = (n) =>
+  n === "Error" ? n : String(parseFloat(Number(n).toFixed(10)));
 
 export default function Screen2() {
   const [display, setDisplay] = useState("0");
@@ -93,26 +94,74 @@ export default function Screen2() {
 
   return (
     <PageLayout title="Calculadora">
-      <div className="card mx-auto max-w-xs space-y-4">
-        <div className="rounded-lg border border-border bg-bg p-4 text-right">
-          <div className="h-5 text-sm text-muted">
+      <div
+        className="app-card"
+        style={{
+          maxWidth: "360px",
+          margin: "1.5rem auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: "1rem",
+        }}
+      >
+        <div
+          style={{
+            borderRadius: "10px",
+            border: "1px solid #cbd5e1",
+            backgroundColor: "#f8fafc",
+            padding: "0.9rem 1rem",
+            textAlign: "right",
+          }}
+        >
+          <div
+            style={{
+              minHeight: "1.25rem",
+              fontSize: "0.875rem",
+              color: "#64748b",
+            }}
+          >
             {prev !== null && op ? `${prev} ${op}` : ""}
           </div>
-          <div className="truncate text-3xl font-semibold">{display}</div>
+          <div
+            style={{
+              fontSize: "2rem",
+              fontWeight: 600,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+              color: "#0f172a",
+            }}
+          >
+            {display}
+          </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-2">
-          {rows.flat().map((key) => (
-            <button
-              key={key}
-              onClick={() => handlePress(key)}
-              className={`${styleFor(key)} py-3 text-lg ${
-                key === "0" || key === "." ? "col-span-2" : ""
-              }`}
-            >
-              {key}
-            </button>
-          ))}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(4, 1fr)",
+            gap: "0.5rem",
+          }}
+        >
+          {rows.flat().map((key) => {
+            const isWide = key === "0" || key === ".";
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => handlePress(key)}
+                className={styleFor(key)}
+                style={{
+                  padding: "0.75rem 0.5rem",
+                  fontSize: "1.1rem",
+                  fontWeight: 500,
+                  gridColumn: isWide ? "span 2" : "span 1",
+                }}
+              >
+                {key}
+              </button>
+            );
+          })}
         </div>
       </div>
     </PageLayout>
