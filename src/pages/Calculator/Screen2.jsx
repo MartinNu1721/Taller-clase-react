@@ -1,5 +1,5 @@
 import { useState } from "react";
-import PageLayout from "../components/PageLayout.jsx";
+import PageLayout from "../../components/PageLayout.jsx";
 
 const rows = [
   ["C", "DEL", "/", "*"],
