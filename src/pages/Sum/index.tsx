@@ -1,1 +1,2 @@
-export default function Sum() { return <div>Sum</div>; } 
+// @ts-ignore
+export { default } from "./Screen1.jsx";

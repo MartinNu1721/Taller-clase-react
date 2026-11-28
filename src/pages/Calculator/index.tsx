@@ -1,1 +1,2 @@
-export default function Calculator() { return <div>Calculator</div>; } 
+// @ts-ignore
+export { default } from "./Screen2.jsx";
